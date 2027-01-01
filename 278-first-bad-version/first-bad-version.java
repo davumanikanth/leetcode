@@ -3,13 +3,17 @@
 
 public class Solution extends VersionControl {
     public int firstBadVersion(int n) {
-        int low=1;
+        //binary search
+        int low=0;
         int high=n;
-        while(low<high){
+        while(low<high)
+        {
             int mid=low+(high-low)/2;
+            //boolean isBadVersion(int version);
             if(isBadVersion(mid)==true)
             {
                 high=mid;
+
             }
             else
             {
@@ -17,6 +21,6 @@ public class Solution extends VersionControl {
             }
         }
         return low;
-       
+        
     }
 }
