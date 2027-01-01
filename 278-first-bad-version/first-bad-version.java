@@ -20,7 +20,7 @@ public class Solution extends VersionControl {
                 low=mid+1;
             }
         }
-        return low;
+        return high;
         
     }
 }
