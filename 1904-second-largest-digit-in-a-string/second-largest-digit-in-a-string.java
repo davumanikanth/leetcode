@@ -1,25 +1,26 @@
 class Solution {
     public int secondHighest(String s) {
-        PriorityQueue<Integer> pq=new PriorityQueue<>();
+        int first=-1;
+        int second=-1;
         for(int i=0;i<s.length();i++)
         {
             char ch=s.charAt(i);
-
-           if(Character.isDigit(ch))
-           {
-              int x=Character.getNumericValue(ch);
-              if(!pq.contains(x))
-              {
-              pq.add(x);
-              }
-              while(pq.size()>2)
-              {
-                pq.remove();
-              }
-           }
+            if(Character.isDigit(ch))
+            {
+                int x=Character.getNumericValue(ch);
+                if(first<x)
+                {
+                    second=first;
+                    first=x;
+    
+                }
+                else if(second<x && first >x)
+                {
+                    second=x;
+                }
+            }
         }
-        if(pq.size()<2) return -1;
-        else return pq.remove();
+        return second;
         
     }
 }
